@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ferdinando uberando</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#0b0b0b;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:380px;
+    background:#181818;
+    padding:35px;
+    border-radius:30px;
+    text-align:center;
+    box-shadow:0 0 30px rgba(255,255,255,0.08);
+}
+
+h1{
+    margin-bottom:30px;
+    font-size:32px;
+}
+
+input{
+    width:100%;
+    padding:16px;
+    margin-bottom:15px;
+    border:none;
+    border-radius:18px;
+    background:#2a2a2a;
+    color:white;
+    font-size:16px;
+    box-sizing:border-box;
+}
+
+button{
+    width:100%;
+    padding:18px;
+    border:none;
+    border-radius:18px;
+    font-size:20px;
+    cursor:pointer;
+}
+
+button:hover{
+    transform:scale(1.03);
+}
+
+#status{
+    margin-top:25px;
+    font-size:22px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>ferdinando uberando</h1>
+
+<input id="name" type="text"
+placeholder="Name der Person">
+
+<input id="ort" type="text"
+placeholder="Standort">
+
+<button onclick="taxiRufen()">
+Taxi rufen
+</button>
+
+<div id="status"></div>
+
+</div>
+
+<script>
+async function taxiRufen() {
+
+    let name =
+    document.getElementById("name").value;
+
+    let ort =
+    document.getElementById("ort").value;
+
+    document.getElementById("status")
+    .innerHTML =
+    "🚕 Taxi ist unterwegs...";
+
+    try {
+
+        await fetch(
+        "http://localhost:3000/taxi",
+        {
+            method: "POST",
+
+            headers: {
+                "Content-Type":
+                "application/json"
+            },
+
+            body: JSON.stringify({
+                name: name,
+                ort: ort
+            })
+        });
+
+        document.getElementById("status")
+        .innerHTML =
+        "✅ Taxi ist unterwegs! SMS gesendet";
+
+    } catch (error) {
+
+        document.getElementById("status")
+        .innerHTML =
+        "❌ Fehler beim SMS senden";
+
+    }
+}
+</script>
+
+</body>
+</html>
