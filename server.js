@@ -12,7 +12,7 @@ const accountSid =
 "AC32a4a13c1f093063f922a64101dff085";
 
 const authToken =
-"a6fa6d5ad4d93bbed78cca04ecea5268";
+"6c43db05f692c33a860a82283f7d871f";
 
 const client =
 twilio(accountSid, authToken);
